@@ -1,0 +1,71 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore Data Analyst hiring market displays fragmented demand across multinational employers, with 45 postings analysed. Pay transparency is exceptionally low with only 2% of postings disclosing salary figures, yielding a disclosed annual median of INR 1,450,000. Required competencies notably feature Go and Git ahead of standard analytical tools like SQL and Power BI.",
+  "insights": [
+    {
+      "text": "Go is the leading requested technical skill, featured in 7 postings.",
+      "confidence": "Low",
+      "postings_behind": 7
+    },
+    {
+      "text": "Git is required across 6 postings, reflecting a strong emphasis on version control.",
+      "confidence": "Low",
+      "postings_behind": 6
+    },
+    {
+      "text": "Eurofins GSC IT DC is the top employer by volume, accounting for 4 postings.",
+      "confidence": "Low",
+      "postings_behind": 4
+    },
+    {
+      "text": "Compensation transparency is very sparse with only 1 posting disclosing a salary of INR 1,450,000 per year.",
+      "confidence": "Low",
+      "postings_behind": 1
+    }
+  ],
+  "compensation": {
+    "currency": "INR",
+    "period": "year",
+    "median": 1450000.0,
+    "p25": 1450000.0,
+    "p75": 1450000.0,
+    "disclosed_share": 0.02
+  },
+  "top_skills": [
+    "Go",
+    "Git",
+    "Sql",
+    "Power Bi",
+    "Excel",
+    "Python",
+    "Spark"
+  ],
+  "top_employers": [
+    "Eurofins GSC IT DC",
+    "Smiths Detection",
+    "Target",
+    "TE Connectivity",
+    "Allegis Global Solutions"
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "INR 1,450,000/yr",
+    "lead_skills": [
+      "Go",
+      "Git",
+      "Sql"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Multiple multinational employers compete for niche analyst profiles requiring programming competencies like Go amidst limited salary transparency.",
+  "postings_analysed": 45,
+  "run_notes": [
+    "Intake: role='Data Analyst', location='Bangalore'.",
+    "Plan: titles=['Data Analyst', 'Business Intelligence Analyst', 'Senior Data Analyst', 'Analytics Specialist'], target=50.",
+    "Fetch: 45 unique postings after merge.",
+    "Analyzed 45 total job postings in Bangalore.",
+    "Noted that compensation disclosure is minimal at 2%, lowering overall compensation confidence.",
+    "Identified Go and Git as top skill requirements based on provided counts."
+  ]
+}

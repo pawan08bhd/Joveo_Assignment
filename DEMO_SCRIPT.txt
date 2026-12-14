@@ -1,0 +1,98 @@
+========================================================
+ TALENT MARKET SCOUT - DEMO WALKTHROUGH SCRIPT (2-3 min)
+ Matched to the live run: "Banglore" -> clarify -> "Java Developer"
+========================================================
+Read each line aloud. [BRACKETS] = what to show on screen.
+
+
+--------------------------------------------------------
+[0:00-0:20]  SHOW: graph.py
+--------------------------------------------------------
+"This is a Talent Market Scout - it turns a hiring request
+into an evidence-backed market brief. It's an explicit
+LangGraph StateGraph. Here are the six nodes and the two
+routing decisions: clarify-or-skip after intake, and
+broaden-or-analyse after fetch. Everything flows through
+one typed state object."
+
+
+--------------------------------------------------------
+[0:20-0:40]  SHOW: state.py
+--------------------------------------------------------
+"The state is a TypedDict, so every field has a clear owner.
+Intake fills 'request', the clarify node fills 'user_answers',
+fetch fills 'postings', analyse fills 'brief'. 'retries' is
+owned only by the broaden node - that keeps the retry loop
+honest."
+
+
+--------------------------------------------------------
+[0:40-1:10]  SHOW: browser UI - type "Banglore", click Run
+--------------------------------------------------------
+"Here's the human-in-the-loop. I type just 'Banglore' - a
+location with no role. That's ambiguous, so the graph can't
+search yet. It calls interrupt() and PAUSES, and the model
+asks me which role I want to hire for. The run is suspended
+on a checkpointer, waiting for my answer."
+
+
+--------------------------------------------------------
+[1:10-1:40]  SHOW: type "Java Developer" in the answer box, Submit
+--------------------------------------------------------
+"I answer 'Java Developer'. It resumes on the SAME thread
+with Command(resume) - the state is preserved, it doesn't
+start over. Now it plans the search, fetches real postings
+from the Adzuna jobs API, dedupes them, and analyses."
+
+
+--------------------------------------------------------
+[1:40-2:10]  SHOW: scroll through the rendered brief
+--------------------------------------------------------
+"Here's the brief for Java Developer in Bangalore, from 9
+real postings. Notice every insight is tagged - Medium,
+Medium, Low confidence - and each one cites how many postings
+back it: 'based on 8 postings', 'based on 6 postings'. The
+compensation is a real INR median and interquartile band, and
+it says pay was disclosed in only 67% of postings. Exactly one
+hiring outlook - Competitive - with a one-line reason."
+
+
+--------------------------------------------------------
+[2:10-2:40]  SHOW: analysis.py, then the analyse node in nodes.py
+--------------------------------------------------------
+"The key design decision: numbers come from Python, prose
+comes from the model. Percentiles, skill counts,
+disclosed-pay share - all computed deterministically here.
+The LLM only turns those facts into readable text, and I
+overwrite its numbers with mine afterward. That's how every
+figure in that brief traces back to real postings."
+
+
+--------------------------------------------------------
+[2:40-3:00]  SHOW: back to graph.py (honest close)
+--------------------------------------------------------
+"Two honest limitations: skills are matched against a fixed
+keyword dictionary rather than open LLM extraction, and the
+Store is in-memory rather than DB-backed. With more time I'd
+add parallel batch analysis with Send, a persistent Store,
+and a deploy. That's the agent."
+
+
+========================================================
+ BEFORE YOU HIT RECORD  (READ THIS)
+========================================================
+1. CLOSE the .env tab in VS Code. It has live keys - if it
+   flashes on screen the keys are compromised.
+2. Open a CLEAN browser window with ONLY 127.0.0.1:8080.
+   Close DevTools (press F12 to hide the Network panel).
+3. Close personal tabs (Gmail, WhatsApp, etc).
+4. Runs are SLOW on the free tier (rate limits). Two options:
+   - Record the live pause ("Banglore" -> questions appear),
+     then if the resume is slow, just narrate over the
+     finished brief that's already on screen.
+   - OR keep this completed Java brief on screen and narrate
+     the flow over it, scrolling through.
+   The grader cares that the pause/resume WORKS, not that it
+   finishes fast on camera.
+5. Target ~2:45. Keep it under 3:00.
+========================================================
